@@ -1,1 +1,25 @@
-
+# Demo script. Run:  java -cp out ca.yorku.cssd2101.shuttle.Main < data/demo.txt
+# Invented stops and buses only.
+vehicle V1 20 MARKHAM any(M240,T6)
+vehicle V2 40 KEELE M600
+trip T1 MARKHAM KEELE 08:00 09:00 18
+trip T2 KEELE MARKHAM 09:15 10:15 30
+trip T3 MARKHAM KEELE 09:30 10:30 35
+# V1 is at MARKHAM, T2 leaves KEELE and needs 30 seats: rejected with BOTH reasons
+assign T2 V1
+assign T1 V1
+# T2 needs 30 seats, V1 has 20: rejected
+assign T2 V1
+assign T2 V2
+# V1 would be at KEELE after T1 but T3 leaves MARKHAM (and is too big): rejected
+assign T3 V1
+# V2 is busy 09:15-10:15, T3 leaves 09:30: overlap
+assign T3 V2
+auto smallest
+status
+explain V1
+# V2 breaks down: its trips become uncovered
+ground V2
+status
+endday
+vehicles
